@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOZ Marketing — AI-Powered Growth Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0B0E14;
+  --panel: #11151F;
+  --panel-2: #161B28;
+  --line: #222A3B;
+  --line-2: #1A2030;
+  --gold: #D4AF37;
+  --gold-bright: #E8C766;
+  --gold-dim: rgba(212,175,55,0.15);
+  --profit: #2EBD85;
+  --loss: #F6465D;
+  --warn: #F0B90B;
+  --text: #E2E8F0;
+  --muted: #8892A4;
+  --dim: #4A5568;
+  --radius: 10px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+/* ─── TOPBAR ─── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E1220,var(--ink));position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:36px;height:36px;border:1.5px solid var(--gold);border-radius:8px;display:grid;place-items:center;color:var(--gold);font-weight:700;font-size:16px;letter-spacing:1px}
+.brand h1{font-size:17px;font-weight:600;letter-spacing:2px}
+.brand h1 span{color:var(--gold)}
+.brand .sub{font-size:10px;color:var(--dim);letter-spacing:1.5px;margin-top:1px;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{font-size:12px;letter-spacing:1px;color:var(--muted);text-decoration:none;text-transform:uppercase;font-weight:500;transition:.15s}
+.nav a:hover{color:var(--text)}
+.nav .cta-btn{padding:8px 20px;background:var(--gold);color:var(--ink);border:none;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s;text-decoration:none}
+.nav .cta-btn:hover{background:var(--gold-bright)}
+
+/* ─── HERO ─── */
+.hero{padding:80px 32px 60px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:60px 24px 40px}}
+.hero-left{}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-weight:600;font-family:'IBM Plex Mono',monospace;border:1px solid rgba(212,175,55,.3);padding:5px 12px;border-radius:4px;margin-bottom:24px}
+.hero-tag .live-dot{width:6px;height:6px;border-radius:50%;background:var(--profit);animation:pulse 1.6s infinite}
+.hero h2{font-size:clamp(36px,5vw,56px);font-weight:700;line-height:1.1;letter-spacing:-1px;margin-bottom:20px}
+.hero h2 em{color:var(--gold);font-style:normal}
+.hero-desc{font-size:15px;color:var(--muted);line-height:1.7;max-width:480px;margin-bottom:36px}
+.hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn-primary{padding:13px 28px;background:var(--gold);color:var(--ink);border:none;border-radius:7px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn-primary:hover{background:var(--gold-bright);transform:translateY(-1px)}
+.btn-ghost{padding:12px 24px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:7px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{display:flex;gap:32px;margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
+.hstat .val{font-size:28px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--gold-bright)}
+.hstat .lbl{font-size:10px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;margin-top:4px}
+
+/* hero right — live dashboard card */
+.hero-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.hcard-top{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.hcard-top .htitle{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hcard-top .htitle b{color:var(--gold)}
+.hcard-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.hkpi{background:var(--ink);padding:12px 14px}
+.hkpi .lbl{font-size:9px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;margin-bottom:5px}
+.hkpi .val{font-size:18px;font-weight:600;font-family:'IBM Plex Mono',monospace}
+.hkpi .chg{font-size:10px;margin-top:2px;font-family:'IBM Plex Mono',monospace}
+.up{color:var(--profit)}.down{color:var(--loss)}.goldtxt{color:var(--gold-bright)}
+.hcard-agents{padding:6px 0}
+.hagent{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line-2)}
+.hagent:last-child{border-bottom:none}
+.hav{width:26px;height:26px;border-radius:7px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;flex-shrink:0}
+.hinfo{flex:1;min-width:0}
+.hname{font-size:11.5px;font-weight:600}
+.htask{font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hstate{font-size:9px;letter-spacing:1px;font-weight:600;flex-shrink:0}
+.working{color:var(--profit)}.idle{color:var(--dim)}.review{color:var(--warn)}
+.hcard-ticker{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#0D111B;font-size:10.5px;font-family:'IBM Plex Mono',monospace;color:var(--muted)}
+.hcard-ticker .dot{width:6px;height:6px;border-radius:50%;background:var(--profit);animation:pulse 1.4s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ─── KPI STRIP ─── */
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpi-item{background:var(--ink);padding:16px 24px}
+.kpi-item .lbl{font-size:9px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;margin-bottom:6px}
+.kpi-item .val{font-size:24px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+.kpi-item .chg{font-size:10px;margin-top:3px;font-family:'IBM Plex Mono',monospace}
+
+/* ─── SECTION BASE ─── */
+section{padding:80px 32px}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-tag{font-size:10px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;font-weight:600;font-family:'IBM Plex Mono',monospace;margin-bottom:12px}
+.section-title{font-size:clamp(28px,3.5vw,42px);font-weight:700;letter-spacing:-0.5px;line-height:1.15;margin-bottom:16px}
+.section-title em{color:var(--gold);font-style:normal}
+.section-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:560px}
+
+/* ─── AGENTS SECTION ─── */
+.agents-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--line);margin-top:48px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.agent-card{background:var(--panel);padding:24px;transition:.2s}
+.agent-card:hover{background:var(--panel-2)}
+.agent-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.agent-av{width:44px;height:44px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.agent-num{font-size:9px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;font-family:'IBM Plex Mono',monospace;margin-bottom:2px}
+.agent-name{font-size:14px;font-weight:700}
+.agent-role{font-size:10px;letter-spacing:1px;color:var(--gold);text-transform:uppercase;font-weight:600;margin-top:1px}
+.agent-desc{font-size:12.5px;color:var(--muted);line-height:1.65}
+.agent-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.atag{font-size:9.5px;padding:3px 8px;border-radius:4px;border:1px solid var(--line);color:var(--muted);letter-spacing:.5px;font-family:'IBM Plex Mono',monospace}
+
+/* ─── PROCESS / LOOP ─── */
+.loop-section{background:var(--panel)}
+.loop-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);margin-top:48px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.loop-step{background:var(--ink);padding:24px 20px;position:relative}
+.loop-step:hover{background:var(--panel)}
+.step-num{font-size:10px;letter-spacing:2px;color:var(--dim);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;margin-bottom:10px}
+.step-icon{font-size:22px;margin-bottom:10px}
+.step-name{font-size:13px;font-weight:700;letter-spacing:.5px;margin-bottom:6px}
+.step-desc{font-size:11.5px;color:var(--muted);line-height:1.6}
+.step-arrow{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--dim);font-size:10px;padding-right:6px}
+
+/* ─── COMPARISON TABLE ─── */
+.compare-table{width:100%;border-collapse:collapse;margin-top:48px;font-size:12.5px}
+.compare-table th{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600;font-family:'IBM Plex Mono',monospace}
+.compare-table th.gold-col{color:var(--gold)}
+.compare-table td{padding:13px 16px;border-bottom:1px solid var(--line-2);font-family:'IBM Plex Mono',monospace;vertical-align:middle}
+.compare-table td.feature{font-family:'Space Grotesk',sans-serif;font-weight:500;color:var(--muted)}
+.compare-table td.yes{color:var(--profit)}
+.compare-table td.no{color:var(--loss);opacity:.6}
+.compare-table td.gold-val{color:var(--gold-bright)}
+.compare-table tr:last-child td{border-bottom:none}
+
+/* ─── RESULTS PANEL ─── */
+.results-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:48px}
+@media(max-width:800px){.results-grid{grid-template-columns:1fr}}
+.res-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.panel-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.panel-h h2{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.panel-h h2 b{color:var(--gold)}
+.tag{font-size:9.5px;padding:3px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted);letter-spacing:.5px}
+.tag.live{border-color:rgba(46,189,133,.4);color:var(--profit)}
+
+/* funnel */
+.funnel{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.frow{display:flex;align-items:center;gap:10px;font-size:11.5px}
+.frow .flbl{width:100px;color:var(--muted);flex-shrink:0;font-size:11px}
+.frow .fbar{height:16px;background:linear-gradient(90deg,rgba(212,175,55,.75),rgba(212,175,55,.2));border-radius:3px;min-width:6px;transition:width .6s}
+.frow .fval{font-family:'IBM Plex Mono',monospace;font-size:11.5px}
+.frow .frate{color:var(--dim);font-size:10px;font-family:'IBM Plex Mono',monospace}
+
+/* sparkline grid */
+.spark-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line)}
+.spark-card{background:var(--panel);padding:14px}
+.spark-pname{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
+.spark-val{font-size:18px;font-weight:600;font-family:'IBM Plex Mono',monospace}
+.sparkline{margin-top:8px;height:30px;width:100%}
+.sparkline polyline{fill:none;stroke:var(--gold);stroke-width:1.5}
+.sparkline .area{fill:url(#sparkgrad);stroke:none;opacity:.45}
+.spark-meta{font-size:10px;color:var(--dim);margin-top:5px;font-family:'IBM Plex Mono',monospace}
+
+/* memory feed */
+.mem-feed{padding:4px 0;max-height:220px;overflow-y:auto}
+.mem-feed::-webkit-scrollbar{width:3px}
+.mem-feed::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.mentry{padding:9px 14px;border-bottom:1px solid var(--line-2);font-size:11.5px;line-height:1.55}
+.mentry .mt{color:var(--dim);font-size:9.5px;font-family:'IBM Plex Mono',monospace;letter-spacing:.5px;margin-bottom:2px}
+.mentry .mtag{color:var(--gold);font-size:9.5px;font-weight:600;letter-spacing:1px;margin-right:6px}
+.mentry .conf{color:var(--profit)}
+
+/* ─── PRICING ─── */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);margin-top:48px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.price-card{background:var(--panel);padding:28px}
+.price-card.featured{background:var(--panel-2);border-left:2px solid var(--gold)}
+.price-tier{font-size:10px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;font-family:'IBM Plex Mono',monospace;margin-bottom:12px}
+.price-name{font-size:20px;font-weight:700;margin-bottom:4px}
+.price-name span{color:var(--gold)}
+.price-val{font-size:36px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--gold-bright);margin:16px 0 4px}
+.price-val .curr{font-size:16px;color:var(--muted)}
+.price-period{font-size:11px;color:var(--dim);margin-bottom:20px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.price-features li{font-size:12.5px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.price-features li::before{content:'✓';color:var(--profit);font-weight:700;flex-shrink:0;margin-top:1px}
+.price-features li.gold::before{content:'◆';color:var(--gold)}
+.price-btn{width:100%;padding:11px;background:transparent;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.price-btn:hover{border-color:var(--gold);color:var(--gold)}
+.price-btn.featured{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.price-btn.featured:hover{background:var(--gold-bright)}
+
+/* ─── TESTIMONIALS ─── */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:48px}
+.testi-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.testi-card:hover{border-color:rgba(212,175,55,.3)}
+.testi-quote{font-size:13.5px;color:var(--text);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av{width:36px;height:36px;border-radius:50%;background:var(--gold-dim);border:1px solid rgba(212,175,55,.3);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--gold)}
+.testi-name{font-size:12.5px;font-weight:700}
+.testi-role{font-size:10.5px;color:var(--dim)}
+.testi-result{font-size:10px;color:var(--profit);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px;margin-top:3px}
+
+/* ─── CTA SECTION ─── */
+.cta-section{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cta-inner{max-width:800px;margin:0 auto;text-align:center;padding:80px 32px}
+.cta-inner .section-tag{justify-content:center;display:flex}
+.cta-inner h2{font-size:clamp(32px,4vw,48px);font-weight:700;margin:16px 0 20px;letter-spacing:-0.5px}
+.cta-inner p{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:36px}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+
+/* ─── FOOTER ─── */
+footer{padding:40px 32px 32px;border-top:1px solid var(--line)}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand .mark{width:30px;height:30px;border:1px solid var(--gold);border-radius:6px;display:grid;place-items:center;color:var(--gold);font-weight:700;font-size:13px}
+.footer-brand .name{font-size:14px;font-weight:600;letter-spacing:1.5px}
+.footer-brand .name span{color:var(--gold)}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:11px;letter-spacing:1px;color:var(--dim);text-decoration:none;text-transform:uppercase;transition:.15s}
+.footer-links a:hover{color:var(--muted)}
+.footer-copy{font-size:10.5px;color:var(--dim);font-family:'IBM Plex Mono',monospace}
+
+/* ─── TICKER ─── */
+.ticker{display:flex;align-items:center;gap:10px;padding:8px 32px;border-top:1px solid var(--line);background:#0D111B;font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--muted);position:sticky;bottom:0;z-index:50}
+.ticker .live-dot{width:6px;height:6px;border-radius:50%;background:var(--profit);animation:pulse 1.4s infinite;flex-shrink:0}
+.ticker-sep{color:var(--line);margin:0 8px}
+
+/* ─── ANIMATIONS ─── */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="brand">
+    <div class="mark">J</div>
+    <div>
+      <h1>JOZ<span>MARKETING</span></h1>
+      <div class="sub">AI-Powered Growth Command Center</div>
+    </div>
+  </div>
+  <div class="nav">
+    <a href="#agents">Agents</a>
+    <a href="#process">Process</a>
+    <a href="#results">Results</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact" class="cta-btn">Book a Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left fade-in">
+    <div class="hero-tag"><span class="live-dot"></span>8 AI Agents · Running 24/7</div>
+    <h2>Your brand.<br><em>Automated.</em><br>Optimised. Scaled.</h2>
+    <p class="hero-desc">JOZ deploys an autonomous 8-agent marketing system that researches trends, creates content, manages ads, and compounds learnings — every single day. While you sleep.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/60YOUR_NUMBER?text=Hi%20JOZ%2C%20I%27m%20interested%20in%20the%208-agent%20marketing%20system" target="_blank" class="btn-primary">Start Growing →</a>
+      <a href="#process" class="btn-ghost">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="val mono">4.2×</div><div class="lbl">Avg ROAS</div></div>
+      <div class="hstat"><div class="val mono">3.4M</div><div class="lbl">Reach / Month</div></div>
+      <div class="hstat"><div class="val mono">Day 1</div><div class="lbl">Live in 24h</div></div>
+    </div>
+  </div>
+  <div class="hero-right fade-in">
+    <div class="hero-card">
+      <div class="hcard-top">
+        <span class="htitle"><b>APEXOPS</b> — Live Command Center</span>
+        <span class="tag live">● RUNNING</span>
+      </div>
+      <div class="hcard-kpis">
+        <div class="hkpi"><div class="lbl">Followers</div><div class="val">48,217</div><div class="chg up">▲ +1,184</div></div>
+        <div class="hkpi"><div class="lbl">ROAS</div><div class="val goldtxt">4.2×</div><div class="chg up">▲ from 3.6×</div></div>
+        <div class="hkpi"><div class="lbl">Leads MTD</div><div class="val">342</div><div class="chg up">▲ 14 today</div></div>
+      </div>
+      <div class="hcard-agents">
+        <div class="hagent"><div class="hav">🧭</div><div class="hinfo"><div class="hname">Orchestrator</div><div class="htask">Running daily loop · step 4/8</div></div><div class="hstate working">WORKING</div></div>
+        <div class="hagent"><div class="hav">🔎</div><div class="hinfo"><div class="hname">Research Agent</div><div class="htask">Scanning niche trends · SG/MY/ID</div></div><div class="hstate working">WORKING</div></div>
+        <div class="hagent"><div class="hav">✍️</div><div class="hinfo"><div class="hname">Content Agent</div><div class="htask">Drafting 3 hooks · TikTok script 80%</div></div><div class="hstate working">WORKING</div></div>
+        <div class="hagent"><div class="hav">🎯</div><div class="hinfo"><div class="hname">Ads Manager</div><div class="htask">Awaiting approval: kill campaign #5</div></div><div class="hstate review">NEEDS YOU</div></div>
+        <div class="hagent"><div class="hav">🔍</div><div class="hinfo"><div class="hname">SEO & GEO Agent</div><div class="htask">On-page score: 8.4/10 · GEO: 7.2/10</div></div><div class="hstate idle">QUEUED</div></div>
+      </div>
+      <div class="hcard-ticker"><span class="dot"></span><span id="hero-tick">Analytics: "RM0→RM10k" hit top-10% velocity — flagged for boost</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- KPI STRIP -->
+<div class="kpi-strip">
+  <div class="kpi-item"><div class="lbl">Avg Follower Growth</div><div class="val up">+6.8%</div><div class="chg up mono">▲ Month over Month</div></div>
+  <div class="kpi-item"><div class="lbl">Content Pieces / Month</div><div class="val">90+</div><div class="chg mono" style="color:var(--dim)">Fully autonomous</div></div>
+  <div class="kpi-item"><div class="lbl">Avg Cost Per Lead</div><div class="val goldtxt">RM 8.40</div><div class="chg up mono">▲ -38% vs manual</div></div>
+  <div class="kpi-item"><div class="lbl">Clients Active</div><div class="val">12</div><div class="chg mono" style="color:var(--dim)">3 spots remaining</div></div>
+  <div class="kpi-item"><div class="lbl">AI Agents Running</div><div class="val up">8</div><div class="chg mono" style="color:var(--dim)">24 / 7 / 365</div></div>
+  <div class="kpi-item"><div class="lbl">Memory Insights</div><div class="val">312+</div><div class="chg up mono">▲ compounding</div></div>
+</div>
+
+<!-- AGENTS SECTION -->
+<section id="agents">
+  <div class="section-inner">
+    <div class="section-tag">The Engine</div>
+    <h2 class="section-title">8 Agents. One <em>unstoppable loop.</em></h2>
+    <p class="section-sub">Each agent is a specialist. Together they run a full-stack marketing operation — research to results — with no human bottleneck.</p>
+    <div class="agents-grid fade-in">
+      <div class="agent-card">
+        <div class="agent-top"><div class="agent-av">🧭</div><div><div class="agent-num">Agent 01</div><div class="agent-name">Orchestrator</div><div class="agent-role">Command & Control</div></div></div>
+        <div class="agent-desc">The general. Kicks off every cycle, carries full context across all agents, sequences the pipeline, and delivers the end-of-cycle debrief. Nothing runs without it.</div>
+        <div class="agent-tags"><span class="atag">cycle control</span><span class="atag">memory injection</span><span class="atag">summary</span></div>
+      </div>
+      <div class="agent-card">
+        <div class="agent-top"><div class="agent-av">🔎</div><div><div class="agent-num">Agent 02</div><div class="agent-name">Research Agent</div><div class="agent-role">Intel & Trends</div></div></div>
+        <div class="agent-desc">Scans niche trends, competitor moves, viral hooks, and audience signals daily. Feeds fresh intelligence to every downstream agent so content is always on-pulse.</div>
+        <div class="agent-tags"><span class="atag">trend scan</span><span class="atag">hook mining</span><span class="atag">competitor intel</span></div>
+      </div>
+      <div class="agent-card">
+        <div class="agent-top"><div class="agent-av">✍️</div><div><div class="agent-num">Agent 03</div><div class="agent-name">Content Agent</div><div class="agent-role">Creation</div></div></div>
+        <div class="agent-desc">Writes scripts, captions, hooks, carousels, and threads trained on your brand voice and past performance data. Never a blank page. Never off-brand.</div>
+        <div class="agent-tags"><span class="atag">scripts</span><span class="atag">captions</span><span class="atag">hooks</span><span class="atag">carousels</span></div>
+      </div>
+      <div class="agent-card">
+        <div class="agent-top"><div class="agent-av">🔍</div><div><div class="agent-num">Agent 04</div><div class="agent-name">SEO & GEO Agent</div><div class="agent-role">Visibility</div></div></div>
+        <div class="agent-desc">Dual audit every cycle: on-page SEO scoring + GEO (Generative Engine Optimisation) — making your brand appear in ChatGPT, Perplexity, Claude, and Gemini answers.</div>
+        <div class="agent-tags"><span class="atag">keyword audit</span><span class="atag">on-page score</span><span class="atag">AI search</span><span class="atag">GEO</span></div>
+      </div>
+      <div class="agent-card">
+        <div class="agent-top"><div class="agent-av">📤</div><div><div class="agent-num">Agent 05</div><div class="agent-name">Publishing Agent</div><div class="agent-role">Distribution</div></div></div>
+        <div class="agent-desc">Queues and schedules posts across TikTok, Instagram, YouTube, and X at optimal times based on your audience's peak windows. No manual posting, ever.</div>
+        <div class="agent-tags"><span class="atag">multi-platform</span><span class="atag">optimal timing</span><span class="atag">scheduling</span></div>
+      </div>
+      <div class="agent-card">
+        <div class="agent-top"><div class="agent-av">📊</div><div><div class="agent-num">Agent 06</div><div class="agent-name">Analytics Agent</div><div class="agent-role">Intelligence</div></div></div>
+        <div class="agent-desc">Pulls 24h+ performance data on every post, calculates velocity scores, flags viral candidates, and identifies what's working vs what's wasting budget.</div>
+        <div class="agent-tags"><span class="atag">velocity scoring</span><span class="atag">ER tracking</span><span class="atag">viral detection</span></div>
+      </div>
+      <div class="agent-card">
+        <div class="agent-top"><div class="agent-av">🎯</div><div><div class="agent-num">Agent 07</div><div class="agent-name">Ads Manager</div><div class="agent-role">Paid Growth</div></div></div>
+        <div class="agent-desc">Manages your ad book with auto-rules: kill if CPA exceeds target, scale if ROAS holds above 3×, boost organic posts that hit top-10% velocity. Human approval on every action.</div>
+        <div class="agent-tags"><span class="atag">auto-rules</span><span class="atag">ROAS tracking</span><span class="atag">budget control</span></div>
+      </div>
+      <div class="agent-card">
+        <div class="agent-top"><div class="agent-av">🧠</div><div><div class="agent-num">Agent 08</div><div class="agent-name">Memory Agent</div><div class="agent-role">Compounding Intelligence</div></div></div>
+        <div class="agent-desc">Every insight, every failure, every win is logged to memory.md with confidence ratings. The system gets smarter every cycle — compounding intelligence that no one-off agency can replicate.</div>
+        <div class="agent-tags"><span class="atag">memory.md</span><span class="atag">failure log</span><span class="atag">playbook update</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS SECTION -->
+<section id="process" class="loop-section">
+  <div class="section-inner">
+    <div class="section-tag">The Loop</div>
+    <h2 class="section-title">One cycle. <em>Infinite refinement.</em></h2>
+    <p class="section-sub">Every day, the same loop runs. Every cycle, the system is smarter than the last. At Day 100, no competitor agency can match what your playbook knows.</p>
+    <div class="loop-steps fade-in">
+      <div class="loop-step"><div class="step-num">01 —</div><div class="step-icon">🧭</div><div class="step-name">Orchestrate</div><div class="step-desc">Load client context, inject memory, brief all agents.</div></div>
+      <div class="loop-step"><div class="step-num">02 —</div><div class="step-icon">🔎</div><div class="step-name">Research</div><div class="step-desc">Scan trends, hooks, competitors, and niche signals.</div></div>
+      <div class="loop-step"><div class="step-num">03 —</div><div class="step-icon">✍️</div><div class="step-name">Create</div><div class="step-desc">Draft content informed by research and past winners.</div></div>
+      <div class="loop-step"><div class="step-num">04 —</div><div class="step-icon">🔍</div><div class="step-name">SEO & GEO</div><div class="step-desc">Dual audit. Score. Optimise for search + AI visibility.</div></div>
+      <div class="loop-step"><div class="step-num">05 —</div><div class="step-icon">📤</div><div class="step-name">Publish</div><div class="step-desc">Schedule across all platforms at peak audience windows.</div></div>
+      <div class="loop-step"><div class="step-num">06 —</div><div class="step-icon">📊</div><div class="step-name">Analyse</div><div class="step-desc">Pull metrics, score velocity, detect viral signals.</div></div>
+      <div class="loop-step"><div class="step-num">07 —</div><div class="step-icon">🎯</div><div class="step-name">Ads</div><div class="step-desc">Kill losers. Scale winners. Boost organic hits.</div></div>
+      <div class="loop-step"><div class="step-num">08 —</div><div class="step-icon">🧠</div><div class="step-name">Learn</div><div class="step-desc">Log insights. Update playbook. Sync to vault. Repeat.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS SECTION -->
+<section id="results">
+  <div class="section-inner">
+    <div class="section-tag">Live Data</div>
+    <h2 class="section-title">Results that <em>compound.</em></h2>
+    <p class="section-sub">Real numbers from active client campaigns. The agent system doesn't just execute — it learns what works and does more of it.</p>
+    <div class="results-grid fade-in">
+      <div class="col" style="display:flex;flex-direction:column;gap:14px">
+        <div class="res-panel">
+          <div class="panel-h"><h2><b>LEADS FUNNEL</b> — 7 day</h2><span class="tag">ATTRIBUTED</span></div>
+          <svg width="0" height="0"><defs><linearGradient id="sparkgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4AF37" stop-opacity=".35"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></linearGradient></defs></svg>
+          <div class="funnel">
+            <div class="frow"><div class="flbl">Views</div><div class="fbar" style="width:100%"></div><div class="fval">2.31M</div></div>
+            <div class="frow"><div class="flbl">Profile visits</div><div class="fbar" style="width:46%"></div><div class="fval">61,400</div><div class="frate">2.7%</div></div>
+            <div class="frow"><div class="flbl">Link clicks</div><div class="fbar" style="width:22%"></div><div class="fval">8,920</div><div class="frate">14.5%</div></div>
+            <div class="frow"><div class="flbl">Leads</div><div class="fbar" style="width:8%"></div><div class="fval">96</div><div class="frate">1.1%</div></div>
+            <div class="frow"><div class="flbl">Clients</div><div class="fbar" style="width:3%"></div><div class="fval">8</div><div class="frate">8.3% ✦</div></div>
+          </div>
+          <div style="padding:10px 16px;font-size:11px;color:var(--dim);border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;line-height:1.7"><b style="color:var(--muted)">TOP SOURCE:</b> TikTok boosted viral → 61% of leads · <b style="color:var(--muted)">BEST CLOSER:</b> payout-proof content</div>
+        </div>
+        <div class="res-panel">
+          <div class="panel-h"><h2><b>PROFILE GROWTH</b> — 30 day</h2><span class="tag">4 PLATFORMS</span></div>
+          <div class="spark-grid">
+            <div class="spark-card"><div class="spark-pname">TikTok <span class="up">+9.1%</span></div><div class="spark-val">21,480</div><svg class="sparkline" viewBox="0 0 120 30" preserveAspectRatio="none"><polygon class="area" points="0,26 20,22 40,18 60,19 80,13 100,9 120,5 120,30 0,30"/><polyline points="0,26 20,22 40,18 60,19 80,13 100,9 120,5"/></svg><div class="spark-meta">ER 7.2% · 2 posts/day</div></div>
+            <div class="spark-card"><div class="spark-pname">YouTube <span class="up">+5.4%</span></div><div class="spark-val">9,860</div><svg class="sparkline" viewBox="0 0 120 30" preserveAspectRatio="none"><polygon class="area" points="0,25 20,23 40,22 60,18 80,16 100,12 120,9 120,30 0,30"/><polyline points="0,25 20,23 40,22 60,18 80,16 100,12 120,9"/></svg><div class="spark-meta">ER 5.8% · 1 short/day</div></div>
+            <div class="spark-card"><div class="spark-pname">Instagram <span class="up">+6.7%</span></div><div class="spark-val">12,340</div><svg class="sparkline" viewBox="0 0 120 30" preserveAspectRatio="none"><polygon class="area" points="0,27 20,24 40,20 60,21 80,15 100,11 120,7 120,30 0,30"/><polyline points="0,27 20,24 40,20 60,21 80,15 100,11 120,7"/></svg><div class="spark-meta">ER 6.1% · 1 reel/day</div></div>
+            <div class="spark-card"><div class="spark-pname">X/Twitter <span class="up">+3.2%</span></div><div class="spark-val">4,537</div><svg class="sparkline" viewBox="0 0 120 30" preserveAspectRatio="none"><polygon class="area" points="0,26 20,25 40,23 60,22 80,19 100,16 120,13 120,30 0,30"/><polyline points="0,26 20,25 40,23 60,22 80,19 100,16 120,13"/></svg><div class="spark-meta">ER 2.9% · 3 posts/day</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col" style="display:flex;flex-direction:column;gap:14px">
+        <div class="res-panel">
+          <div class="panel-h"><h2><b>MEMORY.MD</b> — latest learnings</h2><span class="tag">+3 TODAY</span></div>
+          <div class="mem-feed">
+            <div class="mentry"><div class="mt">TODAY 14:32</div><span class="mtag">HOOK</span>Numbers-in-first-frame beats question hooks by <b class="conf">+41% retention</b> on TikTok.</div>
+            <div class="mentry"><div class="mt">TODAY 11:05</div><span class="mtag">TIMING</span>MY/SG peak shifted: 8–10 PM outperforms lunch by <b class="conf">2.3×</b>. Schedule updated.</div>
+            <div class="mentry"><div class="mt">TODAY 09:48</div><span class="mtag">ADS</span>Boosting organic posts after 3h velocity check yields CPA <b class="conf">38% lower</b> than cold creative.</div>
+            <div class="mentry"><div class="mt">YESTERDAY</div><span class="mtag">FAIL</span>Long X threads (&gt;8 posts) underperform 5-post threads. Content Agent capped thread length.</div>
+            <div class="mentry"><div class="mt">JUN 09</div><span class="mtag">CLIENT</span>Payout-proof content converts <b class="conf">3× better</b> than education content for lead gen.</div>
+          </div>
+        </div>
+        <div class="res-panel" style="background:var(--panel-2);border-color:rgba(212,175,55,.25)">
+          <div class="panel-h" style="border-color:rgba(212,175,55,.2)"><h2 style="color:var(--gold)"><b>JOZ vs. Traditional Agency</b></h2></div>
+          <table style="width:100%;border-collapse:collapse;font-size:11.5px">
+            <thead><tr><th style="padding:10px 14px;text-align:left;font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace"></th><th style="padding:10px 14px;text-align:center;font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace">Traditional</th><th style="padding:10px 14px;text-align:center;font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace">JOZ</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:10px 14px;color:var(--muted);border-bottom:1px solid var(--line-2);font-family:'Space Grotesk',sans-serif;font-size:12px">Content per month</td><td style="padding:10px 14px;text-align:center;font-family:'IBM Plex Mono',monospace;border-bottom:1px solid var(--line-2);color:var(--dim)">8–16 pieces</td><td style="padding:10px 14px;text-align:center;font-family:'IBM Plex Mono',monospace;border-bottom:1px solid var(--line-2);color:var(--profit)">90+ pieces</td></tr>
+              <tr><td style="padding:10px 14px;color:var(--muted);border-bottom:1px solid var(--line-2);font-family:'Space Grotesk',sans-serif;font-size:12px">Learns from results</td><td style="padding:10px 14px;text-align:center;font-family:'IBM Plex Mono',monospace;border-bottom:1px solid var(--line-2);color:var(--loss)">Slow / manual</td><td style="padding:10px 14px;text-align:center;font-family:'IBM Plex Mono',monospace;border-bottom:1px solid var(--line-2);color:var(--profit)">Every cycle</td></tr>
+              <tr><td style="padding:10px 14px;color:var(--muted);border-bottom:1px solid var(--line-2);font-family:'Space Grotesk',sans-serif;font-size:12px">Ads management</td><td style="padding:10px 14px;text-align:center;font-family:'IBM Plex Mono',monospace;border-bottom:1px solid var(--line-2);color:var(--dim)">Weekly review</td><td style="padding:10px 14px;text-align:center;font-family:'IBM Plex Mono',monospace;border-bottom:1px solid var(--line-2);color:var(--profit)">Daily auto-rules</td></tr>
+              <tr><td style="padding:10px 14px;color:var(--muted);border-bottom:1px solid var(--line-2);font-family:'Space Grotesk',sans-serif;font-size:12px">SEO + GEO audit</td><td style="padding:10px 14px;text-align:center;font-family:'IBM Plex Mono',monospace;border-bottom:1px solid var(--line-2);color:var(--loss)">Extra cost</td><td style="padding:10px 14px;text-align:center;font-family:'IBM Plex Mono',monospace;border-bottom:1px solid var(--line-2);color:var(--profit)">Built-in</td></tr>
+              <tr><td style="padding:10px 14px;color:var(--muted);font-family:'Space Grotesk',sans-serif;font-size:12px">24/7 operation</td><td style="padding:10px 14px;text-align:center;font-family:'IBM Plex Mono',monospace;color:var(--loss)">No</td><td style="padding:10px 14px;text-align:center;font-family:'IBM Plex Mono',monospace;color:var(--gold-bright)">Always on</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="section-inner">
+    <div class="section-tag">Client Results</div>
+    <h2 class="section-title">What clients <em>actually say.</em></h2>
+    <div class="testi-grid fade-in">
+      <div class="testi-card">
+        <p class="testi-quote">"Within 60 days the agents were outperforming everything our previous agency did in 12 months. The memory system is the real game-changer — it just keeps getting better."</p>
+        <div class="testi-author"><div class="testi-av">A</div><div><div class="testi-name">Ahmad R.</div><div class="testi-role">Prop Firm CEO, Kuala Lumpur</div><div class="testi-result">▲ 312% leads · 4.8× ROAS</div></div></div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"I was spending RM 12,000/month on a team that produced 8 posts. JOZ runs 90+ pieces and my cost per lead dropped by half. The dashboard alone is worth the retainer."</p>
+        <div class="testi-author"><div class="testi-av">S</div><div><div class="testi-name">Sarah L.</div><div class="testi-role">E-Commerce Founder, Singapore</div><div class="testi-result">▲ 48% revenue · CPA -52%</div></div></div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"The SEO + GEO agent is something I've never seen anywhere else. We're showing up in ChatGPT answers now. That's next-level positioning no traditional agency offers."</p>
+        <div class="testi-author"><div class="testi-av">D</div><div><div class="testi-name">Daniel K.</div><div class="testi-role">Fintech Startup, Jakarta</div><div class="testi-result">▲ GEO score 9.1/10 · +6.4K followers</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="section-tag">Investment</div>
+    <h2 class="section-title">One retainer. <em>Full autonomy.</em></h2>
+    <p class="section-sub">No per-post fees. No hourly rates. One monthly investment — agents run every day, intelligence compounds every cycle.</p>
+    <div class="pricing-grid fade-in">
+      <div class="price-card">
+        <div class="price-tier">Starter</div>
+        <div class="price-name">Solo<span> Command</span></div>
+        <div class="price-val"><span class="curr">RM </span>3,800</div>
+        <div class="price-period">/ month · 1 platform · 1 niche</div>
+        <ul class="price-features">
+          <li>8 AI agents running daily</li>
+          <li>30+ content pieces / month</li>
+          <li>1 platform (TikTok / IG / YT)</li>
+          <li>Ads management up to RM 5k spend</li>
+          <li>Weekly performance report</li>
+          <li>Memory.md — compounding intelligence</li>
+        </ul>
+        <a href="https://wa.me/60YOUR_NUMBER?text=Hi%20JOZ%2C%20I%27m%20interested%20in%20the%20Starter%20plan" target="_blank" class="price-btn">Get Started</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-tier">Most Popular</div>
+        <div class="price-name">Full<span> Command</span></div>
+        <div class="price-val"><span class="curr">RM </span>7,200</div>
+        <div class="price-period">/ month · all platforms · full loop</div>
+        <ul class="price-features">
+          <li>8 AI agents · full daily loop</li>
+          <li>90+ content pieces / month</li>
+          <li class="gold">All 4 platforms simultaneously</li>
+          <li class="gold">SEO + GEO audit every cycle</li>
+          <li>Ads management up to RM 15k spend</li>
+          <li>Live ApexOps dashboard access</li>
+          <li class="gold">Obsidian vault sync — full history</li>
+          <li>Daily debrief report</li>
+        </ul>
+        <a href="https://wa.me/60YOUR_NUMBER?text=Hi%20JOZ%2C%20I%27m%20interested%20in%20the%20Growth%20plan%20-%20please%20reserve%20my%20spot" target="_blank" class="price-btn featured">Claim Your Spot →</a>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Enterprise</div>
+        <div class="price-name">Agency<span> Scale</span></div>
+        <div class="price-val" style="font-size:28px;margin-top:12px">Custom</div>
+        <div class="price-period">/ month · multi-client · dedicated</div>
+        <ul class="price-features">
+          <li>Multiple client instances</li>
+          <li>Dedicated agent configuration per client</li>
+          <li class="gold">White-label dashboard for your clients</li>
+          <li class="gold">Custom memory architecture</li>
+          <li>Unlimited ad spend management</li>
+          <li>Weekly strategy sessions</li>
+          <li class="gold">SLA-backed performance guarantee</li>
+        </ul>
+        <a href="https://wa.me/60YOUR_NUMBER?text=Hi%20JOZ%2C%20I%27m%20interested%20in%20the%20Elite%20plan" target="_blank" class="price-btn">Talk to Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="cta-inner">
+    <div class="section-tag">Ready?</div>
+    <h2>Deploy your agents.<br><em>Start compounding.</em></h2>
+    <p>Only 3 onboarding slots available this month. We don't run more clients than our quality threshold allows — every client gets the full 8-agent system at full power.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/60YOUR_NUMBER?text=Hi%20JOZ%2C%20I%27d%20like%20to%20book%20a%20strategy%20call" target="_blank" class="btn-primary">Book a Strategy Call →</a>
+      <a href="https://wa.me/60YOUR_NUMBER" target="_blank" class="btn-ghost">WhatsApp Us</a>
+    </div>
+    <p style="font-size:11px;color:var(--dim);margin-top:24px;font-family:'IBM Plex Mono',monospace">Live in 24h · No long-term lock-in · Human approval on every ad decision</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="mark">J</div>
+      <div class="name">JOZ<span>MARKETING</span></div>
+    </div>
+    <div class="footer-links">
+      <a href="#agents">Agents</a>
+      <a href="#process">Process</a>
+      <a href="#results">Results</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div class="footer-copy">© 2026 JOZ Marketing · All rights reserved</div>
+  </div>
+</footer>
+
+<!-- STICKY TICKER -->
+<div class="ticker">
+  <span class="live-dot"></span>
+  <span id="main-tick">Analytics Agent: "RM0→RM10k" v2 hit top-10% velocity — flagged to Ads Manager for boost</span>
+  <span class="ticker-sep">|</span>
+  <span class="mono" style="color:var(--gold);flex-shrink:0">3 SLOTS LEFT</span>
+</div>
+
+<script>
+// ─── SCROLL ANIMATIONS ───
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ─── HERO TICKER ───
+const heroFeed = [
+  'Analytics Agent: "RM0→RM10k" v2 hit top-10% velocity — flagged for boost',
+  'Memory Agent: 3 new insights staged · confidence HIGH (n=14)',
+  'Research Agent: 4 trending hooks found in niche → research/today.md',
+  'Ads Manager: kill recommendation on campaign #5 awaiting approval',
+  'Publishing Agent: next post queued for 8:00 PM MYT on YouTube',
+  'SEO Agent: on-page score 8.4/10 · GEO visibility 7.2/10 · 3 wins staged'
+];
+const mainFeed = [
+  'Analytics Agent: "RM0→RM10k" v2 hit top-10% velocity — boost approved',
+  'Memory Agent: insight promoted to memory.md · compound value growing',
+  'Research Agent: competitor gap detected · 2 untapped hook angles found',
+  'Ads Manager: ROAS 4.2× sustained 48h → scale +20% approved for Campaign #1',
+  'Content Agent: script drafted · hook score 94/100 · ready for review',
+  'SEO & GEO Agent: brand now appearing in
